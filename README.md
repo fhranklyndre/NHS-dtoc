@@ -8,10 +8,10 @@ A cross-system analytics project on Delayed Transfers of Care (DTOC). It joins d
 |---|---|
 | **Tools** | SQL Server, Jupyter Notebook, Power BI, GitHub |
 | **Tech stack** | T-SQL, Python, data visualisation |
-| **Full report** | [Project report (PDF)](docs/NHS_DTOC_Project_Report.pdf) |
+| **Full report** | [Project report (PDF)](NHS%20Discharge%20Bottleneck%20Intelligence%20Project%20Report.pdf) |
 | **Author** | Nwafor Franklin |
 
-![Impact Overview page of the Power BI dashboard](powerbi/dashboard_screenshots/01_impact_overview.png)
+![Impact Overview page of the Power BI dashboard](dashboard_screenshots/01_impact_overview.png)
 
 ---
 
@@ -127,7 +127,7 @@ Dimensions: date, patient, GP practice, hospital, local authority, region, condi
 
 No patient is shared across the four systems, as in real life. So the sources are joined **by region and week** through a shared region table. Hospital records are analysed patient by patient. GP follow-up is held as an attribute of the patient (days to the first GP contact after discharge).
 
-![Tables and views in the NHS_DTOC database](docs/images/database_objects.png)
+![Tables and views in the NHS_DTOC database](images/database_objects.png)
 
 ---
 
@@ -157,11 +157,11 @@ Everything is built in **SQL Server Express**, run from SQL Server Management St
 
 Example: the main-cause view gives each delayed admission one of the five bottlenecks.
 
-![SQL view that gives each admission its main cause](docs/images/sql_main_cause_view.png)
+![SQL view that gives each admission its main cause](images/sql_main_cause_view.png)
 
 Example: a check of the headline figures straight from SQL.
 
-![SQL result: total delayed bed-days and cost](docs/images/sql_total_bed_days_and_cost.png)
+![SQL result: total delayed bed-days and cost](images/sql_total_bed_days_and_cost.png)
 
 ---
 
@@ -189,18 +189,18 @@ flowchart LR
 4. **Builds the models.** Delay, cause and readmission models, each judged against the simplest guess, on patients and on a later period they had not seen.
 5. **Writes the results back to SQL Server:** `feedback_nlp`, `admission_risk_scores`, `model_drivers`, `model_validation` and `nlp_validation`.
 
-![Folder watcher test: six files landed and one rejected](docs/images/folder_watcher_test_output.png)
+![Folder watcher test: six files landed and one rejected](images/folder_watcher_test_output.png)
 
 ### How to run it
 
 Run these in order.
 
 1. In SQL Server, create an empty database called `NHS_DTOC`.
-2. In SSMS, run the SQL script in `sql/` to create the dimension and fact tables.
-3. Open the notebook in `notebooks/`, set the folder path and the server name, and run the loading section. The save cell has a `REPLACE_EXISTING` setting. Leave it `False` so an existing table is not overwritten.
-4. In SSMS, run the view scripts.
+2. In SSMS, run the SQL script that creates the dimension and fact tables (see the `.sql` files in this repository).
+3. Open the notebook `NHS_DTOC_Phase2.ipynb`, set the folder path to your data files and the server name, and run the loading section. The save cell has a `REPLACE_EXISTING` setting. Leave it `False` so an existing table is not overwritten.
+4. In SSMS, run the SQL script that creates the views.
 5. In the same notebook, run the sentiment section, then the model section.
-6. Open `powerbi/NHS_DTOC.pbix`, point it at your server and `NHS_DTOC`, and refresh.
+6. Open `NHS_DTOC.pbix`, point it at your server and `NHS_DTOC`, and refresh.
 
 Tools needed: SQL Server Express, SQL Server Management Studio, Python 3.12 with Jupyter Notebook, pandas and pyodbc, and Power BI Desktop. See `requirements.txt` for the Python libraries.
 
@@ -210,7 +210,7 @@ Tools needed: SQL Server Express, SQL Server Management Studio, Python 3.12 with
 
 Three models and one sentiment tool were built in Python and checked on data they had not seen. Each is compared with the simplest guess.
 
-![Model results: accuracy against guessing](docs/images/ml_model_results.png)
+![Model results: accuracy against guessing](images/ml_model_results.png)
 
 | Model | What it predicts | Result | Compared with guessing |
 |---|---|---|---|
@@ -240,19 +240,19 @@ Five pages, each answering one question. Dark navy background, five shades of bl
 | 5. GP Follow-up and Patient Experience | Does a late GP follow-up matter? | Readmission by days to follow-up, the gap by age or condition, tone of comments |
 
 ### Page 1: Impact Overview
-![Page 1](powerbi/dashboard_screenshots/01_impact_overview.png)
+![Page 1](dashboard_screenshots/01_impact_overview.png)
 
 ### Page 2: Bottleneck Cost Analysis
-![Page 2](powerbi/dashboard_screenshots/02_bottleneck_cost_analysis.png)
+![Page 2](dashboard_screenshots/02_bottleneck_cost_analysis.png)
 
 ### Page 3: Capacity Strain vs Delays
-![Page 3](powerbi/dashboard_screenshots/03_capacity_strain_vs_delays.png)
+![Page 3](dashboard_screenshots/03_capacity_strain_vs_delays.png)
 
 ### Page 4: Patient Risk Profiles
-![Page 4](powerbi/dashboard_screenshots/04_patient_risk_profiles.png)
+![Page 4](dashboard_screenshots/04_patient_risk_profiles.png)
 
 ### Page 5: GP Follow-up and Patient Experience
-![Page 5](powerbi/dashboard_screenshots/05_gp_followup_and_patient_experience.png)
+![Page 5](dashboard_screenshots/05_gp_followup_and_patient_experience.png)
 
 ---
 
@@ -262,36 +262,23 @@ Five pages, each answering one question. Dark navy background, five shades of bl
 nhs-discharge-bottleneck-intelligence/
 │
 ├── README.md
-├── requirements.txt
+├── LICENSE
 │
-├── data/
-│   ├── 01_raw_system_exports/
-│   │   └── watch/
-│   │       ├── inbox/
-│   │       ├── processed/
-│   │       └── rejected/
-│   └── 02_dimension_tables_and_clean_facts/
+├── NHS_DTOC_Phase2.ipynb
+├── NHS_DTOS.sql
+├── NHS_DTOC Analysis.sql
+├── NHS_DTOC.pbix
+├── NHS Discharge Bottleneck Intelligence Project Report.pdf
 │
-├── generation_scripts/
+├── dashboard_screenshots/
+│   ├── 01_impact_overview.png
+│   ├── 02_bottleneck_cost_analysis.png
+│   ├── 03_capacity_strain_vs_delays.png
+│   ├── 04_patient_risk_profiles.png
+│   └── 05_gp_followup_and_patient_experience.png
 │
-├── notebooks/
-│   └── NHS_DTOC_Phase2.ipynb
-│
-├── sql/
-│   └── NHS_DTOC.sql
-│
-├── powerbi/
-│   ├── NHS_DTOC.pbix
-│   └── dashboard_screenshots/
-│       ├── 01_impact_overview.png
-│       ├── 02_bottleneck_cost_analysis.png
-│       ├── 03_capacity_strain_vs_delays.png
-│       ├── 04_patient_risk_profiles.png
-│       └── 05_gp_followup_and_patient_experience.png
-│
-└── docs/
-    ├── NHS_DTOC_Project_Report.pdf
-    └── images/
+├── images/
+└── gifs/
 ```
 
 ---
@@ -313,7 +300,7 @@ nhs-discharge-bottleneck-intelligence/
 - **GP follow-up.** Readmission within 30 days rises from **5.0%** when the GP follow-up happens within 2 days to **16.5%** when it takes 15 days or more (overall 9.3%). The gap is about 15 points for patients aged 75 and over and 5 to 6 points for those under 65.
 - **Patient experience.** Delayed patients write far less positive comments (average -0.14 for Social Care delays) than patients who were not delayed (+0.52). A longer delay does not make the comments any less positive.
 
-![SQL result: readmission rate by GP follow-up wait](docs/images/sql_readmission_by_gp_wait.png)
+![SQL result: readmission rate by GP follow-up wait](images/sql_readmission_by_gp_wait.png)
 
 ## Business recommendations
 
@@ -348,7 +335,7 @@ To give a sense of scale, each 1% cut in social care delays frees about 634 bed-
 
 This project joins four systems that do not share data into one model and answers the five questions behind delayed discharges. In the data built for it, Social Care is the biggest bottleneck, the discharge pathway decides who waits, and a later GP follow-up goes with more readmissions. The SQL layer, Python pipeline (including a folder watcher), models and five-page Power BI dashboard work together from raw files to a finished report.
 
-The full write-up, with the method, the data dictionary and the design choices, is in the [project report](docs/NHS_DTOC_Project_Report.pdf).
+The full write-up, with the method, the data dictionary and the design choices, is in the [project report](NHS%20Discharge%20Bottleneck%20Intelligence%20Project%20Report.pdf).
 
 ---
 
