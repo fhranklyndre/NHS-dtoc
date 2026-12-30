@@ -169,17 +169,7 @@ Example: a check of the headline figures straight from SQL.
 
 Everything runs in one Jupyter notebook, `NHS_DTOC_Phase2`, using Python 3.12 with `pandas` and `pyodbc`.
 
-```mermaid
-flowchart LR
-    A["Raw files from four systems<br/>JSON, Excel, CSV, XML, SQL"] --> B["Python loader<br/>checks and logging"]
-    W["Folder watcher<br/>inbox / processed / rejected"] --> B
-    B --> C[("SQL Server<br/>ingest schema")]
-    C --> D[("Star schema<br/>dbo")]
-    D --> E["SQL views"]
-    D --> F["Python<br/>sentiment and models"]
-    F -->|"scores written back"| D
-    E --> G["Power BI dashboard"]
-```
+![Pipeline: raw files to Power BI](images/pipeline_diagram.png)
 
 ### What the notebook does
 
@@ -259,7 +249,7 @@ Five pages, each answering one question. Dark navy background, five shades of bl
 ## Project structure
 
 ```text
-nhs-discharge-bottleneck-intelligence/
+NHS-dtoc/
 │
 ├── README.md
 ├── LICENSE
